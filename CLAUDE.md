@@ -28,9 +28,7 @@ Small server-rendered Flask app with no database.
 
 This is a starter template, and some pieces are not wired together yet:
 
-- `views.py` never uses `models.py`. The `course` view passes only `course_id`, but `course.html` needs a `course` object, so `/course/<id>` returns a 500 and **`test_course` fails** for that reason, independent of your changes.
-- `course.html` loops over `course.topics`, which `Course` does not define.
-- `index.html` hardcodes three course links instead of using `courses`, and it `include`s `layout.html` rather than extending it, which nests full HTML documents. `course.html` extends the layout but also has its own `<html>`/`<head>` markup around the `extends` tag; that markup (including `{{ course.title }}`) is still evaluated.
+- `index.html` hardcodes three course links instead of using `courses`, and it `include`s `layout.html` rather than extending it, which nests full HTML documents.
 
 Remove entries from this list as they are fixed.
 
