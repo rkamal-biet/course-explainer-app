@@ -17,3 +17,48 @@ courses = [
     Course("Data Science Fundamentals", "An introduction to data science concepts and tools.", "Alice Johnson", "8 weeks",
            ["Data wrangling", "Visualization", "Statistics", "Machine learning basics"]),
 ]
+
+
+class Video:
+    def __init__(self, title, youtube_id, description=""):
+        self.title = title
+        self.youtube_id = youtube_id
+        self.description = description
+
+    @property
+    def embed_url(self):
+        return f"https://www.youtube-nocookie.com/embed/{self.youtube_id}"
+
+    def __repr__(self):
+        return f"<Video {self.title}>"
+
+# Add one entry per video. The ID is the part after "v=" in the YouTube URL:
+# https://www.youtube.com/watch?v=VIDEO_ID
+#     Video("Flask routing explained", "VIDEO_ID", "How URLs map to view functions."),
+# Most-viewed videos from https://www.youtube.com/@coreyms, as of 2026-12-31.
+videos = [
+    Video("Python OOP Tutorial 1: Classes and Instances", "ZDa-Z5JzLYM",
+          "Create classes and work with their instances."),
+    Video("Python Tutorial for Beginners 1: Install and Setup for Mac and Windows", "YYXdXT2l-Gg",
+          "Install Python and get set up on Mac or Windows."),
+    Video("Python Django Tutorial: Full-Featured Web App Part 1 - Getting Started", "UmljXZIypDc",
+          "Start building a full-featured web app with Django."),
+    Video("Git Tutorial for Beginners: Command-Line Fundamentals", "HVsySz-h9r4",
+          "Learn the basics of Git on the command line."),
+    Video("Jupyter Notebook Tutorial: Introduction, Setup, and Walkthrough", "HW29067qVWk",
+          "Set up Jupyter Notebook and find your way around it."),
+    Video("Python Tutorial for Beginners 2: Strings - Working with Textual Data", "k9TUPpGqYTo",
+          "Work with text using Python strings."),
+    Video("Python Flask Tutorial: Full-Featured Web App Part 1 - Getting Started", "MwZwr5Tvyxo",
+          "Start building a full-featured web app with Flask."),
+    Video("Python Tutorial: if __name__ == '__main__'", "sugvnHA7ElY",
+          "Understand what this common Python check does."),
+    Video("Python Tutorial: File Objects - Reading and Writing to Files", "Uh2ebFW8OYM",
+          "Read from and write to files in Python."),
+    Video("Python OOP Tutorial 2: Class Variables", "BJ-VvGyQxho",
+          "Use variables that are shared by a whole class."),
+    Video("Python Tutorial for Beginners 4: Lists, Tuples, and Sets", "W8KRzm-HUcc",
+          "Store collections in lists, tuples and sets."),
+    Video("Python Tutorial for Beginners 5: Dictionaries - Working with Key-Value Pairs", "daefaLgNkw0",
+          "Store and look up key-value pairs with dictionaries."),
+]

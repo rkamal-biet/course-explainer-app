@@ -6,6 +6,7 @@ This is a simple web application built using Python and Flask that provides an o
 
 - Home page displaying a list of courses.
 - Detailed course page with in-depth information.
+- Videos page with embedded YouTube teaching videos.
 - Responsive design with CSS styling.
 
 ## Project Structure
@@ -15,11 +16,12 @@ course-explainer-app
 ├── src
 │   ├── app.py          # Entry point of the application
 │   ├── views.py        # View functions for handling requests
-│   ├── models.py       # Data models for managing course data
+│   ├── models.py       # Data models for managing course and video data
 │   ├── templates       # HTML templates for rendering pages
 │   │   ├── layout.html # Base layout for other templates
 │   │   ├── index.html  # Homepage template
-│   │   └── course.html # Course detail template
+│   │   ├── course.html # Course detail template
+│   │   └── videos.html # Videos page template
 │   └── static          # Static files like CSS
 │       └── css
 │           └── styles.css # CSS styles for the application
@@ -60,6 +62,16 @@ python src/app.py
 ```
 
 Visit `http://127.0.0.1:5000` in your web browser to view the application.
+
+## Adding a video
+
+Add an entry to the `videos` list in `src/models.py`:
+
+```python
+Video("Video title", "VIDEO_ID", "Short description."),
+```
+
+`VIDEO_ID` is the part after `v=` in the video's YouTube URL. The video must allow embedding (a setting in YouTube Studio).
 
 ## Testing
 

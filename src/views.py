@@ -1,6 +1,6 @@
 from flask import abort, render_template
 
-from models import courses
+from models import courses, videos
 
 
 def index():
@@ -16,3 +16,7 @@ def course(course_id):
     if not 0 <= course_index < len(courses):
         abort(404)
     return render_template('course.html', course=courses[course_index])
+
+
+def videos_page():
+    return render_template('videos.html', videos=videos)

@@ -22,6 +22,7 @@ Small server-rendered Flask app with no database.
 - **Imports are relative to `src/`, not the repo root.** `src` is not a package: `app.py` does `from views import ...`, which works because `python src/app.py` puts `src/` on the path. Tests insert `src/` into `sys.path` themselves. Do not write `from src.views import ...`.
 - **Routes are registered centrally in `src/app.py`** with `app.add_url_rule(...)`, not decorators. `src/views.py` holds plain functions and does not import `app`, which avoids a circular import. A new page needs a view function plus an `add_url_rule` line; the endpoint name is what templates pass to `url_for`.
 - **Course data** is the in-memory `courses` list of `Course` objects in `src/models.py`. Courses have no `id` field, while URLs use 1-based ids (`/course/1` to `/course/3`), and `<course_id>` reaches the view as a string.
+- **Video data** is the in-memory `videos` list of `Video` objects in `src/models.py`, shown at `/videos`. Entries store the YouTube video ID, not the full URL. Tests patch `views.videos` so they do not depend on the real list.
 - **Templates** should extend `layout.html` and fill its `title` and `content` blocks.
 
 ## Known incomplete areas
