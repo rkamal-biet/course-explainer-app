@@ -16,6 +16,8 @@ courses = [
            ["Routing", "Templates", "Forms", "Testing"]),
     Course("Data Science Fundamentals", "An introduction to data science concepts and tools.", "Alice Johnson", "8 weeks",
            ["Data wrangling", "Visualization", "Statistics", "Machine learning basics"]),
+    Course("Introduction to Go", "Learn the fundamentals of the Go programming language.", "Bob Williams", "5 weeks",
+           ["Syntax and types", "Structs and interfaces", "Error handling", "Goroutines and channels"]),
 ]
 
 
@@ -62,3 +64,36 @@ videos = [
     Video("Python Tutorial for Beginners 5: Dictionaries - Working with Key-Value Pairs", "daefaLgNkw0",
           "Store and look up key-value pairs with dictionaries."),
 ]
+
+
+class SocialLink:
+    def __init__(self, name, url):
+        self.name = name
+        self.url = url
+
+    def __repr__(self):
+        return f"<SocialLink {self.name}>"
+
+
+class Contact:
+    def __init__(self, name="", email="", address_lines=None, social_links=None):
+        self.name = name
+        self.email = email
+        self.address_lines = address_lines or []
+        self.social_links = social_links or []
+
+    def __repr__(self):
+        return f"<Contact {self.name}>"
+
+# Placeholders: replace these with the real contact details and profile URLs.
+# Anything left empty is not shown on the contact page.
+contact = Contact(
+    name="Your Name",
+    email="your.name@example.com",
+    address_lines=["Your Street Address", "Your City, Postcode", "Your Country"],
+    social_links=[
+        SocialLink("LinkedIn", "https://example.com/your-linkedin"),
+        SocialLink("GitHub", "https://example.com/your-github"),
+        SocialLink("YouTube", "https://example.com/your-youtube"),
+    ],
+)

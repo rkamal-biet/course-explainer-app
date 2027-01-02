@@ -1,22 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <title>Course Explainer</title>
-</head>
-<body>
-    {% include 'layout.html' %}
-    <div class="container">
-        <h1>Welcome to the Course Explainer</h1>
-        <p>This application provides an overview of various courses available.</p>
-        <h2>Available Courses</h2>
-        <ul>
-            <li><a href="{{ url_for('course', course_id=1) }}">Course 1</a></li>
-            <li><a href="{{ url_for('course', course_id=2) }}">Course 2</a></li>
-            <li><a href="{{ url_for('course', course_id=3) }}">Course 3</a></li>
-        </ul>
+{% extends 'layout.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Welcome to the Course Explainer</h1>
+    <p>See what each course covers, who teaches it and how long it takes, then pick the one that suits you.</p>
+    <div class="hero-actions">
+        <a class="btn" href="#courses">Browse courses</a>
+        <a class="btn btn-secondary" href="{{ url_for('videos') }}">Watch videos</a>
     </div>
-</body>
-</html>
+</section>
+
+<section id="courses" aria-labelledby="courses-heading">
+    <h2 id="courses-heading">Available Courses</h2>
+    {% if courses %}
+    <ul class="course-grid">
+        {% for course in courses %}
+        <li class="card course-card">
+            <h3><a href="{{ url_for('course', course_id=loop.index) }}">{{ course.title }}</a></h3>
+            <p>{{ course.description }}</p>
+            {% if course.topics %}
+            <ul class="topic-list" aria-label="Topics">
+                {% for topic in course.topics %}
+                <li>{{ topic }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            <div class="course-meta">
+                <span>{{ course.instructor }}</span>
+                <span>{{ course.duration }}</span>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No courses yet. Check back soon.</p>
+    {% endif %}
+</section>
+{% endblock %}

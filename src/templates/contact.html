@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<h1>Contact</h1>
+{% if contact.name or contact.email or contact.address_lines %}
+<dl class="card details">
+    {% if contact.name %}
+    <div>
+        <dt>Name</dt>
+        <dd>{{ contact.name }}</dd>
+    </div>
+    {% endif %}
+    {% if contact.email %}
+    <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd>
+    </div>
+    {% endif %}
+    {% if contact.address_lines %}
+    <div>
+        <dt>Address</dt>
+        <dd>
+            <address>
+                {% for line in contact.address_lines %}
+                {{ line }}{% if not loop.last %}<br>{% endif %}
+                {% endfor %}
+            </address>
+        </dd>
+    </div>
+    {% endif %}
+</dl>
+{% elif not contact.social_links %}
+<p>Contact details are not available yet. Check back soon.</p>
+{% endif %}
+{% if contact.social_links %}
+<h2>Social media</h2>
+<ul class="social-links">
+    {% for link in contact.social_links %}
+    <li><a href="{{ link.url }}">{{ link.name }}</a></li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
