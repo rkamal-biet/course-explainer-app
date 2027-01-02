@@ -1,10 +1,10 @@
 from flask import abort, render_template
 
-from models import courses, videos
+from models import contact, courses, videos
 
 
 def index():
-    return render_template('index.html')
+    return render_template('index.html', courses=courses)
 
 
 def course(course_id):
@@ -20,3 +20,7 @@ def course(course_id):
 
 def videos_page():
     return render_template('videos.html', videos=videos)
+
+
+def contact_page():
+    return render_template('contact.html', contact=contact)

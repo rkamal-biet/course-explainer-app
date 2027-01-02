@@ -3,16 +3,28 @@
 {% block title %}{{ course.title }}{% endblock %}
 
 {% block content %}
-<div class="course-details">
+<section class="hero">
     <h1>{{ course.title }}</h1>
     <p>{{ course.description }}</p>
-    <h2>Instructor: {{ course.instructor }}</h2>
-    <h3>Duration: {{ course.duration }}</h3>
-    <h4>Topics Covered:</h4>
-    <ul>
-        {% for topic in course.topics %}
-            <li>{{ topic }}</li>
-        {% endfor %}
-    </ul>
-</div>
+</section>
+
+<dl class="card details">
+    <div>
+        <dt>Instructor</dt>
+        <dd>{{ course.instructor }}</dd>
+    </div>
+    <div>
+        <dt>Duration</dt>
+        <dd>{{ course.duration }}</dd>
+    </div>
+</dl>
+
+{% if course.topics %}
+<h2>Topics Covered</h2>
+<ul class="topic-list">
+    {% for topic in course.topics %}
+    <li>{{ topic }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
 {% endblock %}

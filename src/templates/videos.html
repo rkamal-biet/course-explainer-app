@@ -6,7 +6,7 @@
 <h1>Videos</h1>
 <div class="video-grid">
     {% for video in videos %}
-    <article class="video">
+    <article class="card video">
         <iframe src="{{ video.embed_url }}"
                 title="{{ video.title }}"
                 loading="lazy"
